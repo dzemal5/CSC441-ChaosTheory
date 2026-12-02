@@ -1,0 +1,196 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --text: #e8e8e8;
+    --text-muted: #9ca3af;
+    --accent: #60a5fa;
+    --background: #15171a;
+    --border: #374151;
+    --error: lightsalmon;
+}
+
+body {
+    font-family: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: var(--background);
+    line-height: 1.5;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    /* Prevent horizontal scrolling along mobile */
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-top: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Footer stacks on narrow screens */
+footer {
+    flex-direction: column;
+    gap: 0.5rem;
+
+    margin-top: 4rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+
+    /* Footer */
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* Nav links (e.g back "button") */
+a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+a:hover {
+    border-bottom-color: var(--accent);
+}
+
+/* Class 12 · Step 4: spacing on purpose */
+section {
+    margin-bottom: 3rem;
+}
+
+ol {
+    padding-left: 0;
+    list-style-position: inside;
+}
+
+li {
+    margin-bottom: 0.75rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent);
+}
+
+/* Header side by side */
+header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    /* Let the header stack when there isn't room */
+    flex-wrap: wrap;
+}
+
+@media (min-width: 45rem) {
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* Fixes image clipping*/
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body.light {
+    --text: black;
+    --text-muted: gray;
+    --accent: royalblue;
+    --background: white;
+    --border: dimgray;
+}
+
+/* Class 20 · Step 5: cards use your existing theme variables */
+.recipe-section {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 1rem;
+}
+
+.recipe-card {
+    padding: 1rem;
+    border: 1px solid var(--border, lightgray);
+    background: var(--background, white);
+    color: var(--text, black);
+    border-radius: 12px;
+}
+
+.recipe-card h2 {
+    margin: 0 0 .4rem;
+}
+
+.recipe-card p {
+    padding-bottom: .5rem;
+    line-height: 1.5;
+}
+
+#recipe-status {
+    color: var(--text-muted, dimgray);
+}
+
+/* Pictures and card spacing */
+.recipe-card {
+    overflow: hidden;
+}
+
+.recipe-photo {
+    margin-bottom: 0.5rem;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.recipe-body {
+    padding: 1rem;
+}
+
+#recipe-refresh {
+    font: inherit;
+    padding: .5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--border, lightgray);
+    color: var(--text, black);
+    background: var(--background, white);
+    margin-bottom: 1rem;
+}
+
+#recipe-refresh:focus-visible {
+    outline: 2px solid var(--accent, royalblue);
+}
+
+small {
+    color: var(--accent, royalblue);
+    font-weight: 700;
+}
