@@ -32,17 +32,18 @@ h1 {
 header p {
     color: var(--text-muted);
     font-size: 1rem;
-    margin-top: 0;
+    margin: 0;
 }
 
 h2 {
     font-size: 1.75rem;
     line-height: 1.2;
-    margin-top: 2.5rem;
+    margin-top: 1.5rem;
     border-bottom: 1px solid var(--border);
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
 }
+
 
 p {
     font-size: 1rem;
@@ -78,7 +79,6 @@ a:hover {
     border-bottom-color: var(--accent);
 }
 
-/* Class 12 · Step 4: spacing on purpose */
 section {
     margin-bottom: 3rem;
 }
@@ -116,20 +116,12 @@ img {
     height: auto;
 }
 
-body.light {
-    --text: black;
-    --text-muted: gray;
-    --accent: royalblue;
-    --background: white;
-    --border: dimgray;
-}
-
-/* Class 20 · Step 5: cards use your existing theme variables */
 .recipe-section {
     max-width: 1000px;
-    margin: 2rem auto;
-    padding: 1rem;
+    margin: 1.5rem auto;
 }
+
+
 
 .recipe-grid {
     display: grid;
@@ -193,4 +185,10 @@ body.light {
 small {
     color: var(--accent, royalblue);
     font-weight: 700;
+}
+
+ol {
+    list-style-position: outside;
+    margin: 0;
+    padding-left: 1.5em;
 }

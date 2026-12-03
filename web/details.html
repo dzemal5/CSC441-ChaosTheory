@@ -11,6 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="details.js" defer></script>
+    <script src="script.js" defer></script>
 
 </head>
 
@@ -31,47 +34,14 @@
     </header>
 
     <main>
-
+        <p>These details come from our Supabase database.</p>
         <p id="recipe-status" role="status">Waiting to load...</p>
         <button id="recipe-refresh" type="button">Refresh Details</button>
-
-        <div id="recipe-details" class="recipe-details">
-            <h2 id="recipe-name">Recipe Title</h2>
-            <img class="recipe-photo" src="https://placehold.co/600x400?text=Recipe" alt="Photo for Recipe">
-            <div id="details-body" class="details-body">
-                <small class="recipe-category">Category</small>
-                <section>
-                    <h2>About this dish.</h2>
-                    <p>This is the about section for this dish.</p>
-                </section>
-
-                <section>
-                    <h2>Ingredients</h2>
-                    <p>Below is a list of the necessary ingredients for this dish:</p>
-                    <ol>
-                        <li>...</li>
-                        <li>...</li>
-                        <li>etc...</li>
-                    </ol>
-                </section>
-
-                <section>
-                    <h2>Step by Step Guide</h2>
-                    <p>Below are the step by step instructions for those desiring to attempt this dish:</p>
-                    <ol>
-                        <li>...</li>
-                        <li>...</li>
-                        <li>etc...</li>
-
-                    </ol>
-                </section>
-            </div>
-        </div>
-
+        <div id="recipe-details" class="recipe-details"></div>
     </main>
 
     <footer>
-        <p>© <span id="year">2026</span> Chaos Theory</p>
+        <p>© <span id="year"></span> Chaos Theory</p>
         <a href="https://github.com/dzemal5/CSC441-ChaosTheory" target="_blank" rel="noopener">Project GitHub</a>
     </footer>
 </body>
