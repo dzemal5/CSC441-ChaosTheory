@@ -11,8 +11,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="index.js" defer></script>
+    <script src="script.js" defer></script>
 
-    </script>
 </head>
 
 <body>
@@ -27,55 +29,20 @@
     </header>
 
     <main>
+
         <section class="recipe-section">
             <h2>Recipes</h2>
             <p>These recipes come from our Supabase database.</p>
             <p id="recipe-status" role="status">Waiting to load...</p>
             <p id="recipe-count"></p>
             <button id="recipe-refresh" type="button">Refresh Recipes</button>
-
-
-            <div id="recipe-grid" class="recipe-grid">
-                <article class="recipe-card">
-                    <h2 id="recipe-name">Recipe Title 1</h2>
-                    <img class="recipe-photo" src="https://placehold.co/400x200?text=First\nRecipe"
-                        alt="Photo for Recipe 1">
-                    <div class="recipe-body">
-                        <small class="recipe-category">Category</small>
-                        <p>Short description of dish goes here.</p>
-                        <a href="./details.html">View Recipe</a>
-                    </div>
-                </article>
-
-                <article class="recipe-card">
-                    <h2>Recipe Title 2</h2>
-                    <img class="recipe-photo" src="https://placehold.co/400x200?text=Second\nRecipe"
-                        alt="Photo for Recipe 2">
-                    <div class="recipe-body">
-                        <small>Category</small>
-                        <p>Short description of dish goes here.</p>
-                        <a href="./details.html">View Recipe</a>
-                    </div>
-                </article>
-
-                <article class="recipe-card">
-                    <h2>Recipe Title 3</h2>
-                    <img class="recipe-photo" src="https://placehold.co/400x200?text=Third\nRecipe"
-                        alt="Photo for Recipe 3">
-                    <div class="recipe-body">
-                        <small>Category</small>
-                        <p>Short description of dish goes here.</p>
-                        <a href="./details.html">View Recipe</a>
-                    </div>
-                </article>
-
-            </div>
+            <div id="recipe-grid" class="recipe-grid"></div>
         </section>
 
     </main>
 
     <footer>
-        <p>© <span id="year">2026</span> Chaos Theory</p>
+        <p>© <span id="year"></span> Chaos Theory</p>
         <a href="https://github.com/dzemal5/CSC441-ChaosTheory" target="_blank" rel="noopener">Project GitHub</a>
     </footer>
 </body>
