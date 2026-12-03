@@ -24,9 +24,28 @@ The Android app and website are both serving as front-ends to the Supabase, whic
 - Yandel: Make the app skeleton.
 
 ## 8. Initial backlog
-- Make the supabase table [Sam]
-- Add initial recipes [Sam]
+- Create the Supabase table and add initial recipes [Sam]
+- Configure RLS and test the Supabase backend [Sam]
 - Create index.html [Mohamed]
 - Create styles.css [Mohamed]
 - Create homePage.kt [Yandel]
 - Align homePage.kt style to website styles.css [Yandel & Mohamed]
+
+## 9. Supabase Setup
+Our Supabase database is already set up and contains 10 recipes.
+
+The supabase folder contains the following files:
+- schema.sql - Database structure.
+- seed.sql - Initial recipe data.
+- policies.sql - Database security and permissions.
+- tests.sql - Database and security testing.
+
+See [Supabase Documentation](supabase/SUPABASE_README.md) for more information.
+
+## 10. Supabase Contributions (Sam)
+- Created the database table and added 10 recipes.
+- Uploaded and connected recipe images.
+- Configured RLS and read-only access.
+- Tested API requests and category filtering.
+- Verified database permissions and image accessibility.
+- Completed two approved and merged pull requests.
