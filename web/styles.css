@@ -18,46 +18,46 @@ body {
     line-height: 1.5;
     max-width: 70rem;
     margin: 0 auto;
-    padding: 3rem 1.5rem;
+    padding: 2rem 1rem;
     /* Prevent horizontal scrolling along mobile */
     overflow-wrap: break-word;
 }
 
 h1 {
     font-size: 3rem;
-    line-height: 1;
+    line-height: 1.5;
     margin-bottom: 0.25rem;
 }
 
 header p {
     color: var(--text-muted);
-    font-size: 1rem;
-    margin: 0;
+    margin-bottom: 3rem;
 }
 
 h2 {
     font-size: 1.75rem;
-    line-height: 1.2;
-    margin-top: 1.5rem;
+    line-height: 1.5;
+    margin: 0;
+    margin-bottom: .75rem;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
 }
 
+h3 {
+    margin: 0;
+}
 
 p {
+    margin: 0.5rem 0;
     font-size: 1rem;
-    margin-bottom: 1rem;
 }
 
 /* Footer stacks on narrow screens */
 footer {
     flex-direction: column;
     gap: 0.5rem;
-
-    margin-top: 4rem;
+    margin-top: 2.5rem;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 1rem;
 
     /* Footer */
     border-top: 1px solid var(--border);
@@ -67,6 +67,11 @@ footer {
     align-items: center;
 }
 
+@media (min-width: 45rem) {
+    footer {
+        flex-direction: row;
+    }
+}
 
 /* Nav links (e.g back "button") */
 a {
@@ -79,37 +84,6 @@ a:hover {
     border-bottom-color: var(--accent);
 }
 
-section {
-    margin-bottom: 3rem;
-}
-
-ol {
-    padding-left: 0;
-    list-style-position: inside;
-}
-
-li {
-    margin-bottom: 0.75rem;
-    padding-left: 1rem;
-    border-left: 2px solid var(--accent);
-}
-
-/* Header side by side */
-header {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    /* Let the header stack when there isn't room */
-    flex-wrap: wrap;
-}
-
-@media (min-width: 45rem) {
-    footer {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-}
-
 /* Fixes image clipping*/
 img {
     max-width: 100%;
@@ -118,77 +92,81 @@ img {
 
 .recipe-section {
     max-width: 1000px;
-    margin: 1.5rem auto;
 }
-
-
 
 .recipe-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: 1rem;
-}
-
-.recipe-card {
-    padding: 1rem;
-    border: 1px solid var(--border, lightgray);
-    background: var(--background, white);
-    color: var(--text, black);
-    border-radius: 12px;
-}
-
-.recipe-card h2 {
-    margin: 0 0 .4rem;
-}
-
-.recipe-card p {
-    padding-bottom: .5rem;
-    line-height: 1.5;
-}
-
-#recipe-status {
-    color: var(--text-muted, dimgray);
+    gap: 0.75rem;
 }
 
 /* Pictures and card spacing */
 .recipe-card {
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--text);
+    border-radius: 10px;
     overflow: hidden;
 }
 
+.recipe-card p {
+    padding-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
 .recipe-photo {
-    margin-bottom: 0.5rem;
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
 }
 
-.recipe-body {
+.recipe-body,
+.details-body {
     padding: 1rem;
+}
+
+#recipe-status {
+    color: var(--text-muted);
 }
 
 #recipe-refresh {
     font: inherit;
-    padding: .5rem 1rem;
-    border-radius: 6px;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    background: var(--background);
     cursor: pointer;
-    border: 1px solid var(--border, lightgray);
-    color: var(--text, black);
-    background: var(--background, white);
-    margin-bottom: 1rem;
 }
 
 #recipe-refresh:focus-visible {
-    outline: 2px solid var(--accent, royalblue);
+    outline: 2px solid var(--accent);
 }
 
 small {
-    color: var(--accent, royalblue);
+    color: var(--accent);
     font-weight: 700;
 }
 
-ol {
+#recipe-details ol {
     list-style-position: outside;
-    margin: 0;
-    padding-left: 1.5em;
+    padding-left: 1.5rem;
+    line-height: 1.5;
+}
+
+#recipe-details li {
+    border-left: 1.5px solid var(--accent);
+    padding-left: .75rem;
+}
+
+#recipe-details small {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.details-body h3 {
+    margin-top: 1.5rem;
 }
