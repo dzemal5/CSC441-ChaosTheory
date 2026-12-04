@@ -26,7 +26,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val showcaseState by showcaseViewModel.state.collectAsStateWithLifecycle()
-            // TODO: references the ShowcaseViewModel class which doesn't exist in this repo yet!
             showcaseViewModel
             FinalSkeletonTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->

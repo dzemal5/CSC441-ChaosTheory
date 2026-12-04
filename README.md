@@ -77,3 +77,14 @@ The following four files were modified:
 - `web/index.html` [Removed initial placeholder template.]
 
 - `web/README.md` [Changes in this file made as seen by the added sections...]
+
+## 13. Android - Skeleton
+Adds the app skeleton and home page as described, along with some further items:
+- DetailsScreen.kt [connects to the Supabase to give information on the selected recipe]
+- MainActivity.kt [necessary to facilitate the viewModel]
+- ShowcaseApi.kt, ShowcaseItem.kt, ShowcaseRepository.kt, ShowcaseViewModel.kt [provides API functionality and integration between the database and app]
+
+## 14. Android - Completed Views
+Adds the remaining missing functionality to visit each recipe from HomePage.kt, and have it open in DetailsScreen.kt
+- HomePage.kt [shows all available recipes and buttons to view further information about each of them from the DetailsScreen.kt]
+- DetailsScreen.kt [gets the passed through ID value of the selected recipe, and pulls it from the Supabase]
