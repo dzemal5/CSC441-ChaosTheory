@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -28,17 +29,22 @@ import coil.compose.AsyncImage
 fun HomePage(showcaseUiState: ShowcaseUiState, onRefresh: () -> Unit, modifier: Modifier = Modifier) {
 
     var currentScreen by rememberSaveable { mutableStateOf("home")}
+    var currentRecipe by rememberSaveable { mutableStateOf<Int?>(null) }
 
     when (currentScreen) {
         "home" -> HomeScreen(
             state = showcaseUiState,
-            onDetails = { currentScreen = "details" },
+            onDetails = { recipe ->
+                currentRecipe = recipe
+                currentScreen = "details"
+                        },
             onRefresh = onRefresh
         )
         "details" -> DetailsScreen(
             state = showcaseUiState,
             onBack = {currentScreen = "home"},
             onRefresh = onRefresh,
+            recipeId = currentRecipe,
             modifier = modifier
         )
     }
@@ -47,7 +53,7 @@ fun HomePage(showcaseUiState: ShowcaseUiState, onRefresh: () -> Unit, modifier: 
 @Composable
 fun HomeScreen(
     state: ShowcaseUiState,
-    onDetails: () -> Unit,
+    onDetails: (Int) -> Unit,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -60,6 +66,7 @@ fun HomeScreen(
             .fillMaxSize()
             .padding(24.dp)
     ) {
+        Spacer(modifier = Modifier.height(50.dp))
 
         // "Recipes" heading
         Text(
@@ -67,12 +74,16 @@ fun HomeScreen(
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold
         )
-
         Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "A collection of recipe cards with explorable recipe details and information."
+        )
 
-        Button(onClick = onDetails) {
-            Text(text = "Details")
-        }
+        Spacer(modifier = Modifier.height(32.dp))
+
+//        Button(onClick = onDetails) {
+//            Text(text = "Details")
+//        }
 
         when(state) {
             ShowcaseUiState.Loading -> Text("Loading from Supabase...")
@@ -93,11 +104,20 @@ fun HomeScreen(
                                 .fillMaxWidth()
                                 .height(180.dp)
                         )
-                        Text(item.title)
-                        Text(item.category)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = item.title,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.SemiBold)
+                        Text(
+                            text = item.category,
+                            fontSize = 14.sp,
+                            fontStyle = FontStyle.Italic)
                         Text(item.description)
 
-                        //TODO: adjust these based on how Supabase is organizing information
+                        Button(onClick = { onDetails(item.id) }) {
+                            Text(text = "View Recipe")
+                        }
                     }
                 }
             }
